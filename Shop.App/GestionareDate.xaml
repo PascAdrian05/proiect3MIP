@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.GestionareDate"
+             Title="Gestionare Date"
+             BackgroundColor="#F0F0F0">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
+
+            <Border Stroke="#512BD4"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="White"
+                    Padding="20">
+                
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Informații Utilizator" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="#512BD4" 
+                           HorizontalOptions="Center"/>
+
+                    <VerticalStackLayout>
+                        <Label Text="Nume Complet" TextColor="Gray" FontSize="12"/>
+                        <Entry x:Name="EntFullName"
+                               TextColor="Black"
+                               Placeholder="Ex: Popescu Ion"
+                               HeightRequest="40"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Username" TextColor="Gray" FontSize="12"/>
+                        <Entry x:Name="EntUsername"
+                               TextColor="Black"
+                               Placeholder="Ex: ipopescu"
+                               HeightRequest="40"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Parola" TextColor="Gray" FontSize="12"/>
+                        <Entry x:Name="EntPassword"
+                               TextColor="Black"
+                               Placeholder="Introdu parola"
+                               IsPassword="True"
+                               HeightRequest="40"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Rol" TextColor="Gray" FontSize="12"/>
+                        <Border Stroke="LightGray" StrokeThickness="1" StrokeShape="RoundRectangle 5" Padding="5,0">
+                            <Picker x:Name="PckRole" 
+                                    Title="Selectează Rolul"
+                                    TextColor="Black"
+                                    TitleColor="Gray">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Admin</x:String>
+                                        <x:String>User</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*, Auto" Margin="0,10,0,0">
+                        <Label Grid.Column="0" 
+                               Text="Cont Activ?" 
+                               TextColor="Black"
+                               VerticalOptions="Center" 
+                               FontAttributes="Bold"/>
+                        
+                        <Switch Grid.Column="1" 
+                                x:Name="SwIsActive"
+                                IsToggled="True"
+                                OnColor="#512BD4"
+                                ThumbColor="Green"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Salvează"
+                    Clicked="OnSaveClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    FontAttributes="Bold"
+                    Margin="0,10,0,0"/>
+
+            <Button Text="Renunță"
+                    Clicked="OnCancelClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="Gray"
+                    FontSize="14"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

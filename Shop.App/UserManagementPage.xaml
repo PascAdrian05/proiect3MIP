@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.UserManagementPage"
+             Title="Administrare Utilizatori"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *" 
+          Padding="20" 
+          RowSpacing="15">
+
+        <Label Grid.Row="0" 
+               Text="Gestiune Utilizatori"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#512BD4" />
+
+        <Button Grid.Row="1"
+                Text="+ Adaugă Utilizator Nou"
+                Clicked="OnAddUserClicked"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                HeightRequest="50"
+                CornerRadius="10"
+                HorizontalOptions="Start" />
+
+        <Border Grid.Row="2" 
+                BackgroundColor="White" 
+                StrokeThickness="0"
+                Padding="10">
+            <Grid ColumnDefinitions="2*, *, 1.5*">
+                <Label Grid.Column="0" Text="NUME" FontAttributes="Bold" TextColor="Gray"/>
+                <Label Grid.Column="1" Text="ROL" FontAttributes="Bold" TextColor="Gray"/>
+                <Label Grid.Column="2" Text="ACȚIUNI" FontAttributes="Bold" TextColor="Gray" HorizontalOptions="Center"/>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="3" 
+                        x:Name="UsersCollection"
+                        SelectionMode="None">
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5" BorderColor="Transparent" CornerRadius="5">
+                        
+                        <Grid ColumnDefinitions="2*, *, 1.5*" VerticalOptions="Center">
+                            
+                            <Label Grid.Column="0" 
+                                   Text="{Binding Username}" 
+                                   VerticalOptions="Center" 
+                                   FontSize="16"/>
+
+                            <Label Grid.Column="1" 
+                                   Text="{Binding Role}" 
+                                   VerticalOptions="Center"
+                                   TextColor="#512BD4"/>
+
+                            <HorizontalStackLayout Grid.Column="2" 
+                                                   Spacing="10" 
+                                                   HorizontalOptions="End">
+                                
+                                <Button Text="Edit"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontSize="12"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        BackgroundColor="#FFC107"
+                                        TextColor="Black"/>
+
+                                <Button Text="X"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontSize="12"
+                                        HeightRequest="35"
+                                        WidthRequest="40"
+                                        Padding="0"
+                                        BackgroundColor="#DC3545"
+                                        TextColor="White"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+            <CollectionView.EmptyView>
+                <Label Text="Nu există utilizatori în listă." 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

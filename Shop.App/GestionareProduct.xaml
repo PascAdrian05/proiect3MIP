@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.GestionareProduct"
+             Title="Detalii Produs"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Border Stroke="#512BD4" StrokeThickness="1" StrokeShape="RoundRectangle 10" BackgroundColor="White" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <Label Text="Informații Produs" FontSize="18" FontAttributes="Bold" TextColor="#512BD4" HorizontalOptions="Center"/>
+
+                    <VerticalStackLayout>
+                        <Label Text="Nume Produs" TextColor="Gray" FontSize="12"/>
+                        <Entry x:Name="EntName" Placeholder="Nume produs" TextColor="Black"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Categorie" TextColor="Gray" FontSize="12"/>
+                        
+                        <Picker x:Name="PckCategory" 
+                                Title="Alege categoria" 
+                                TitleColor="Gray"
+                                TextColor="#512BD4"
+                                FontSize="16"
+                                FontAttributes="Bold">
+                            <Picker.ItemDisplayBinding>
+                                <Binding Path="Name"/>
+                            </Picker.ItemDisplayBinding>
+                        </Picker>
+                        
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*">
+                        <VerticalStackLayout Grid.Column="0" Margin="0,0,5,0">
+                            <Label Text="Preț" TextColor="Gray" FontSize="12"/>
+                            <Entry x:Name="EntPrice" Keyboard="Numeric" Placeholder="0.00" TextColor="Black"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Margin="5,0,0,0">
+                            <Label Text="Stoc" TextColor="Gray" FontSize="12"/>
+                            <Entry x:Name="EntStock" Keyboard="Numeric" Placeholder="0" TextColor="Black"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Salvează" Clicked="OnSaveClicked" BackgroundColor="#512BD4" TextColor="White" CornerRadius="20" HeightRequest="50"/>
+            <Button Text="Renunță" Clicked="OnCancelClicked" BackgroundColor="Transparent" TextColor="Gray"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

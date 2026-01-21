@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.ManagementShop"
+             Title="Gestiune Magazin"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="*,Auto,*" Padding="30">
+        
+        <Border Grid.Row="1"
+                Stroke="#512BD4"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20"
+                BackgroundColor="White"
+                Padding="30">
+            
+            <VerticalStackLayout Spacing="25" VerticalOptions="Center">
+
+                <Label Text="Ce dorești să gestionezi?"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#512BD4"
+                       Margin="0,0,0,10"/>
+
+                <Button Text="📦  Categorii"
+                        Clicked="OnCategoriesClicked"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        HeightRequest="70"
+                        CornerRadius="15"
+                        FontSize="18"
+                        FontAttributes="Bold"/>
+
+                <Label Text="Gestionează tipurile de produse (ex: Electronice, Haine)"
+                       FontSize="11"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       Margin="0,-15,0,0"/>
+
+                <BoxView HeightRequest="1" Color="LightGray" Margin="20,10"/>
+
+                <Button Text="🛒  Produse"
+                        Clicked="OnProductsClicked"
+                        BackgroundColor="#2D2D2D"
+                        TextColor="White"
+                        HeightRequest="70"
+                        CornerRadius="15"
+                        FontSize="18"
+                        FontAttributes="Bold"/>
+                
+                <Label Text="Adaugă, editează sau șterge produse din stoc"
+                       FontSize="11"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       Margin="0,-15,0,0"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.LoginPage"
+             Title="Login"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+            <Label Text="Bine ai venit!"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#512BD4"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Te rugăm să te autentifici."
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,30"/>
+
+            <Entry x:Name="user"
+                   Placeholder="Nume Utilizator"
+                   PlaceholderColor="LightGray"
+                   TextColor="Black"
+                   HeightRequest="50"/>
+
+            <Entry x:Name="password"
+                   Placeholder="Parola"
+                   PlaceholderColor="LightGray"
+                   TextColor="Black"
+                   IsPassword="True"
+                   HeightRequest="50"/>
+
+            <Button x:Name="BtnLogin"
+                    Text="Intră în Cont"
+                    Clicked="btn_apasare"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    FontAttributes="Bold"/>
+
+            <ActivityIndicator x:Name="LoadingSpinner"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="#512BD4"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.UtilizatorShop"
+             Title="Magazin Online"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="15" RowSpacing="15">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="Bine ai venit!" FontSize="22" FontAttributes="Bold" TextColor="#512BD4"/>
+                <Label Text="Găsește produsele preferate" FontSize="14" TextColor="Gray"/>
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="Ieșire" Clicked="OnLogoutClicked" BackgroundColor="#DC3545" HeightRequest="40" FontSize="12"/>
+        </Grid>
+
+        <Border Grid.Row="1" StrokeShape="RoundRectangle 10" BackgroundColor="White" Padding="10">
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                
+                <SearchBar Grid.Column="0" 
+                           x:Name="SrcSearch"
+                           Placeholder="Caută produse..." 
+                           TextChanged="OnSearchTextChanged"
+                           BackgroundColor="#F0F0F0"
+                           TextColor="Black"/>
+
+                <Border Grid.Column="1" Stroke="LightGray" StrokeShape="RoundRectangle 5" BackgroundColor="#FAFAFA" WidthRequest="150">
+                    <Picker x:Name="PckCategoryFilter" 
+                            Title="Categorie ▼" 
+                            TextColor="#512BD4"
+                            TitleColor="Gray"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            SelectedIndexChanged="OnCategoryChanged">
+                        <Picker.ItemDisplayBinding>
+                            <Binding Path="Name"/>
+                        </Picker.ItemDisplayBinding>
+                    </Picker>
+                </Border>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="2" x:Name="ProductsCollection" SelectionMode="None">
+            
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="10" HorizontalItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 10" Stroke="LightGray" BackgroundColor="White" Padding="10">
+                        <VerticalStackLayout Spacing="5">
+                            
+                            <Image Source="dotnet_bot.png" HeightRequest="80" Aspect="AspectFit" HorizontalOptions="Center"/>
+
+                            <Label Text="{Binding name}" 
+                                   TextColor="Black" 
+                                   FontAttributes="Bold" 
+                                   FontSize="14" 
+                                   LineBreakMode="TailTruncation"
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="{Binding Category.Name}" 
+                                   TextColor="Gray" 
+                                   FontSize="11" 
+                                   HorizontalOptions="Center"/>
+
+                            <Grid ColumnDefinitions="*,*" Margin="0,5">
+                                <Label Grid.Column="0" Text="{Binding Price, StringFormat='{0} lei'}" TextColor="#28a745" FontAttributes="Bold" FontSize="13"/>
+                                <Label Grid.Column="1" Text="{Binding Stock, StringFormat='Stoc: {0}'}" TextColor="Black" FontSize="11" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Button Text="Cumpără" 
+                                    Clicked="OnBuyClicked" 
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#512BD4" 
+                                    TextColor="White" 
+                                    CornerRadius="15" 
+                                    HeightRequest="35"
+                                    FontSize="12"
+                                    FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="Nu am găsit produse..." TextColor="Gray"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.AdminPage"
+             Title="Panou Admin"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Spacing="30" 
+                         Padding="30" 
+                         VerticalOptions="Center">
+
+        <Label Text="Panou Administrare"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#512BD4"
+               Margin="0,0,0,20"/>
+
+        <Button Text="Management Utilizatori"
+                Clicked="btnUtilizatori" 
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                HeightRequest="60"
+                CornerRadius="15"
+                FontSize="18"/>
+
+        <Button Text="Management Produse și Categorii"
+                Clicked="btnProdCat"
+                BackgroundColor="#2D2D2D"
+                TextColor="White"
+                HeightRequest="60"
+                CornerRadius="15"
+                FontSize="18"/>
+
+    </VerticalStackLayout>
+    
+</ContentPage>

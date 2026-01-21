@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.ManagementProduct"
+             Title="Gestiune Produse"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, *" 
+          Padding="15" 
+          RowSpacing="10">
+
+        <Label Grid.Row="0" 
+               Text="Administrare Produse"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#512BD4"
+               Margin="0,0,0,10"/>
+
+        <Border Grid.Row="1" BackgroundColor="White" StrokeShape="RoundRectangle 10" Padding="10">
+            <VerticalStackLayout Spacing="10">
+                
+                <SearchBar x:Name="SrcSearch"
+                           Placeholder="Caută produs..."
+                           TextChanged="OnSearchTextChanged"
+                           TextColor="Black"
+                           PlaceholderColor="Gray"
+                           BackgroundColor="#F0F0F0"/>
+
+                <Picker x:Name="PckCategoryFilter"
+                        Title="Filtrează după Categorie"
+                        SelectedIndexChanged="OnCategoryChanged"
+                        TextColor="Black"
+                        TitleColor="Gray"
+                        BackgroundColor="#F0F0F0">
+                    <Picker.ItemDisplayBinding>
+                        <Binding Path="Name"/>
+                    </Picker.ItemDisplayBinding>
+                </Picker>
+                
+                <Button Text="Resetează Filtre"
+                        Clicked="OnResetFiltersClicked"
+                        BackgroundColor="LightGray"
+                        TextColor="Black"
+                        HeightRequest="35"
+                        FontSize="12"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Button Grid.Row="2"
+                Text="+ Adaugă Produs Nou"
+                Clicked="OnAddProductClicked"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                HeightRequest="50"
+                CornerRadius="10"
+                HorizontalOptions="Fill" 
+                Margin="0,5"/>
+
+        <Border Grid.Row="3" 
+                BackgroundColor="#333333" 
+                StrokeThickness="0"
+                Padding="10"
+                StrokeShape="RoundRectangle 5">
+            <Grid ColumnDefinitions="2*, *, 70, 60, 110">
+                <Label Grid.Column="0" Text="PRODUS" FontAttributes="Bold" TextColor="White" FontSize="12"/>
+                <Label Grid.Column="1" Text="CATEG." FontAttributes="Bold" TextColor="White" FontSize="12"/>
+                <Label Grid.Column="2" Text="PREȚ" FontAttributes="Bold" TextColor="White" HorizontalOptions="End" FontSize="12"/>
+                <Label Grid.Column="3" Text="STOC" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" FontSize="12"/>
+                <Label Grid.Column="4" Text="ACȚIUNI" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" FontSize="12"/>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="4" 
+                        x:Name="ProductsCollection"
+                        SelectionMode="None">
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="5" Margin="0,2" BackgroundColor="White" BorderColor="Transparent" CornerRadius="0">
+                        <Grid ColumnDefinitions="2*, *, 70, 60, 110" VerticalOptions="Center">
+                            
+                            <Label Grid.Column="0" 
+                                   Text="{Binding name}" 
+                                   TextColor="Black" 
+                                   VerticalOptions="Center" 
+                                   FontSize="13" 
+                                   FontAttributes="Bold" 
+                                   LineBreakMode="TailTruncation"/>
+
+                            <Label Grid.Column="1" 
+                                   Text="{Binding Category.Name}" 
+                                   TextColor="Gray" 
+                                   VerticalOptions="Center" 
+                                   FontSize="11"/>
+
+                            <Label Grid.Column="2" 
+                                   Text="{Binding Price, StringFormat='{0} lei'}" 
+                                   TextColor="#28a745" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="End" 
+                                   FontSize="12" 
+                                   FontAttributes="Bold"/>
+
+                            <Label Grid.Column="3" 
+                                   Text="{Binding Stock}" 
+                                   TextColor="Black" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="Center" 
+                                   FontSize="12"/>
+
+                            <HorizontalStackLayout Grid.Column="4" Spacing="5" HorizontalOptions="End">
+                                <Button Text="✏️" Clicked="OnEditClicked" CommandParameter="{Binding .}" 
+                                        FontSize="12" HeightRequest="35" WidthRequest="40" Padding="0" BackgroundColor="#FFC107" TextColor="Black"/>
+                                <Button Text="🗑️" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" 
+                                        FontSize="12" HeightRequest="35" WidthRequest="40" Padding="0" BackgroundColor="#DC3545" TextColor="White"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="Nu s-au găsit produse." TextColor="Gray" HorizontalOptions="Center" VerticalOptions="Center" Margin="20"/>
+            </CollectionView.EmptyView>
+            
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

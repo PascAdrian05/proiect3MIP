@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.ManagementCategory"
+             Title="Categorii"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *" 
+          Padding="20" 
+          RowSpacing="15">
+
+        <Label Grid.Row="0" 
+               Text="Administrare Categorii"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#512BD4" />
+
+        <Button Grid.Row="1"
+                Text="+ Adaugă Categorie"
+                Clicked="OnAddCategoryClicked"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                HeightRequest="50"
+                CornerRadius="10"
+                HorizontalOptions="Start" />
+
+        <Border Grid.Row="2" 
+                BackgroundColor="White" 
+                StrokeThickness="0"
+                Padding="10">
+            <Grid ColumnDefinitions="*, 120">
+                <Label Grid.Column="0" Text="NUME CATEGORIE" FontAttributes="Bold" TextColor="Gray"/>
+                <Label Grid.Column="1" Text="ACȚIUNI" FontAttributes="Bold" TextColor="Gray" HorizontalOptions="Center"/>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="3" 
+                        x:Name="CategoriesCollection"
+                        SelectionMode="None">
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5" BackgroundColor="White" BorderColor="Transparent" CornerRadius="5">
+                        <Grid ColumnDefinitions="*, 120" VerticalOptions="Center">
+                            
+                            <Label Grid.Column="0" 
+                                   Text="{Binding Name}" 
+                                   TextColor="Black"
+                                   VerticalOptions="Center" 
+                                   FontSize="16"/>
+
+                            <HorizontalStackLayout Grid.Column="1" 
+                                                   Spacing="10" 
+                                                   HorizontalOptions="End">
+                                
+                                <Button Text="Edit"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontSize="12"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        BackgroundColor="#FFC107"
+                                        TextColor="Black"/>
+
+                                <Button Text="X"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding .}"
+                                        FontSize="12"
+                                        HeightRequest="35"
+                                        WidthRequest="40"
+                                        Padding="0"
+                                        BackgroundColor="#DC3545"
+                                        TextColor="White"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="Nu există categorii. Adaugă una!" 
+                       TextColor="Gray"
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
